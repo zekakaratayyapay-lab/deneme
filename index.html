@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ticari Barkod Oluşturucu</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Ticari Barkod Oluşturucu</h1>
+      <p>Aynı anda 10 barkod oluşturun, isimlerini üstte gösterin ve EPS olarak indirin.</p>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label for="barcode-format">Barkod Formatı</label>
+        <select id="barcode-format">
+          <option value="ean13" selected>EAN-13 (Ticari)</option>
+          <option value="code128">Code 128 (Genel)</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="generate-btn" type="button">Barkodları Oluştur</button>
+        <button id="download-btn" type="button">EPS Olarak İndir (10)</button>
+      </div>
+    </section>
+
+    <section class="inputs" id="inputs"></section>
+
+    <section class="output">
+      <h2>Önizleme</h2>
+      <div id="preview" class="preview-grid"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg2eps@1.0.2/dist/svg2eps.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
